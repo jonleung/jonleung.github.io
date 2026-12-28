@@ -718,13 +718,30 @@
               }
             }
           }
+          if (!keyFromHash && location.search) {
+            try {
+              const qp = new URLSearchParams(location.search).get('k');
+              if (qp && qp.trim()) keyFromHash = qp.trim();
+            } catch (_) {}
+          }
           return { route, keyFromHash };
         }
 
         function setCleanHash(route) {
           const nextHash = route && route !== 'index' ? '#' + route : '';
+          let cleanSearch = location.search || '';
+          if (cleanSearch) {
+            try {
+              const sp = new URLSearchParams(cleanSearch);
+              if (sp.has('k')) {
+                sp.delete('k');
+                const qs = sp.toString();
+                cleanSearch = qs ? '?' + qs : '';
+              }
+            } catch (_) {}
+          }
           try {
-            history.replaceState(null, '', location.pathname + location.search + nextHash);
+            history.replaceState(null, '', location.pathname + cleanSearch + nextHash);
           } catch (_) {}
         }
 
@@ -843,6 +860,14 @@
           await mountView(archiveData, { useTransition });
 
           const ids = Array.from({ length: archiveData.assetCount || 0 }, (_, i) => String(i + 1).padStart(2, '0'));
+          const heroId = mount.querySelector('.hero-figure img[data-photo]')?.dataset.photo;
+          if (heroId) {
+            const hi = ids.indexOf(heroId);
+            if (hi > 0) {
+              ids.splice(hi, 1);
+              ids.unshift(heroId);
+            }
+          }
           const loadRoute = target;
           await runQueued(ids, 4, async (id) => {
             try {
@@ -896,6 +921,7 @@
           const runCeremony = playCeremony && !reducedMotion;
 
           if (runCeremony) {
+            if (cachedB64) await wait(120);
             chopEl.textContent = indexData.sealChop || '';
             mottoEl.textContent = indexData.sealMotto || '';
             subEl.textContent = indexData.sealSub || '';
@@ -1053,7 +1079,7 @@
 
         window.addEventListener('hashchange', async () => {
           const { route, keyFromHash } = parseHashState();
-          if (keyFromHash && !activeKey) {
+          if (keyFromHash) {
             setCleanHash(route);
             try {
               await openWith({ pass: keyFromHash, initialRoute: route, playCeremony: true });
@@ -1078,7 +1104,7 @@
           try {
             const cached = localStorage.getItem(LK) || sessionStorage.getItem(LEGACY_SK);
             if (cached) {
-              await openWith({ cachedB64: cached, initialRoute: route, playCeremony: false });
+              await openWith({ cachedB64: cached, initialRoute: route, playCeremony: true });
               try { localStorage.setItem(LK, cached); } catch (__) {}
             }
           } catch (_) {

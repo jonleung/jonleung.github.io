@@ -19,6 +19,12 @@
           }
         }
       }
+      if (!kPart && location.search) {
+        try {
+          var qk = new URLSearchParams(location.search).get('k');
+          if (qk && qk.trim()) kPart = '&k=' + encodeURIComponent(qk.trim());
+        } catch (_) {}
+      }
       location.replace('/ancestry/#great-grandfather' + kPart);
     })();
   </script>
