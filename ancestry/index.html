@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>404 — Page Not Found</title>
+  <style id="base-styles">
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #FFFFFF;
+      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
+      }
+    }
+
+    .notfound-wrap {
+      min-height: 100svh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .notfound-wrap[hidden] { display: none !important; }
+    .notfound-wrap.is-dimmed { opacity: 0.14; filter: blur(8px); transform: scale(0.98); }
+
+    .notfound-box { max-width: 460px; width: 100%; }
+
+    .code-btn {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 4px 2px;
+      border: none;
+      background: none;
+      color: #111111;
+      font-family: inherit;
+      font-size: clamp(56px, 14vw, 76px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      cursor: default;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease;
+    }
+    .code-btn:active { transform: scale(0.97); }
+    .code-btn:focus-visible { outline: 2px solid #888; outline-offset: 4px; border-radius: 4px; }
+
+    .dots { display: flex; gap: 6px; height: 6px; margin: -4px 0 16px 2px; align-items: center; }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: #B83A2D; opacity: 0; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .dot.on { opacity: 0.7; transform: scale(1); }
+
+    .nf-title { margin: 0 0 10px; font-size: 20px; font-weight: 500; color: #222222; }
+    .nf-text { margin: 0 0 28px; font-size: 15px; line-height: 1.65; color: #666666; }
+    .nf-link { display: inline-block; font-size: 15px; color: #222222; text-decoration: none; border-bottom: 1px solid #CCCCCC; padding-bottom: 2px; }
+    .nf-link:hover { border-color: #222222; }
+
+    /* Native Modal Gate */
+    dialog#gate-dialog:modal {
+      overscroll-behavior: contain;
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-width: min(92vw, 380px);
+      width: 100%;
+      margin: auto;
+      overflow: visible;
+    }
+    dialog#gate-dialog::backdrop {
+      background: rgba(18, 20, 19, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog#gate-dialog[open] { display: block; }
+
+    .gate-card {
+      background: #1A1D1B;
+      color: #F4F1EA;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 28px 24px 22px;
+      text-align: center;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+    }
+    .gate-card.shake { animation: gshake 0.34s ease; }
+    @keyframes gshake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .gate-heading { margin: 0 0 18px; font-size: 18px; font-weight: 500; letter-spacing: 0.04em; color: #F4F1EA; }
+    .field-wrap { position: relative; margin-bottom: 12px; }
+    .key-input {
+      width: 100%; min-height: 48px; padding: 11px 52px 11px 14px;
+      border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06); color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px;
+    }
+    .key-input:focus { outline: 2px solid #C8A267; outline-offset: 2px; border-color: #C8A267; }
+
+    .eye-btn {
+      position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+      width: 40px; height: 40px; border: none; border-radius: 8px;
+      background: transparent; color: #BDB8AE; font-size: 12px; cursor: pointer;
+    }
+    .eye-btn:hover { color: #FFFFFF; }
+
+    .go-btn {
+      width: 100%; min-height: 48px; border: none; border-radius: 10px;
+      background: #B83A2D; color: #FFFFFF; font-size: 15px; font-weight: 600;
+      letter-spacing: 0.04em; cursor: pointer;
+    }
+    .go-btn:hover { background: #942B20; }
+    .go-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .gate-msg { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: #F2A89F; }
+    .gate-cancel { margin-top: 6px; border: none; background: transparent; color: #9A988F; font-size: 13px; min-height: 36px; padding: 4px 12px; cursor: pointer; }
+    .gate-cancel:hover { color: #FFFFFF; }
+
+    #app-mount[hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="notfound-wrap" id="nf-stage">
+    <div class="notfound-box">
+      <button type="button" class="code-btn" id="nf-code" aria-label="404">404</button>
+      <div class="dots" aria-hidden="true">
+        <span class="dot" id="d1"></span>
+        <span class="dot" id="d2"></span>
+      </div>
+      <h1 class="nf-title">Page not found</h1>
+      <p class="nf-text">The page you’re looking for doesn’t exist or may have moved.</p>
+      <a class="nf-link" href="/">← Back to jonl.org</a>
+    </div>
+  </main>
+
+  <dialog id="gate-dialog" closedby="any" aria-labelledby="gate-title">
+    <div class="gate-card" id="gate-card">
+      <h1 class="gate-heading" id="gate-title">Enter Passphrase</h1>
+      <form id="gate-form" autocomplete="off">
+        <div class="field-wrap">
+          <input
+            type="password"
+            id="gate-input"
+            class="key-input"
+            placeholder="Passphrase"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            autocomplete="off"
+            required
+            autofocus
+          >
+          <button type="button" class="eye-btn" id="eye-btn" aria-label="Show passphrase">Show</button>
+        </div>
+        <button type="submit" class="go-btn" id="go-btn">Unlock</button>
+      </form>
+      <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
+      <button type="button" class="gate-cancel" id="gate-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <div id="app-mount" hidden></div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('nf-stage');
+      const codeBtn = document.getElementById('nf-code');
+      const d1 = document.getElementById('d1');
+      const d2 = document.getElementById('d2');
+      const dialog = document.getElementById('gate-dialog');
+      const card = document.getElementById('gate-card');
+      const form = document.getElementById('gate-form');
+      const input = document.getElementById('gate-input');
+      const eye = document.getElementById('eye-btn');
+      const goBtn = document.getElementById('go-btn');
+      const msg = document.getElementById('gate-msg');
+      const cancelBtn = document.getElementById('gate-cancel');
+      const mount = document.getElementById('app-mount');
+
+      let taps = 0;
+      let timer = null;
+
+      function clearTaps() {
+        taps = 0;
+        d1.classList.remove('on');
+        d2.classList.remove('on');
+      }
+
+      codeBtn.addEventListener('click', () => {
+        taps++;
+        clearTimeout(timer);
+        if (taps === 1) {
+          timer = setTimeout(clearTaps, 2500);
+        } else if (taps === 2) {
+          d1.classList.add('on');
+          d2.classList.add('on');
+          timer = setTimeout(clearTaps, 2500);
+        } else if (taps >= 3) {
+          clearTaps();
+          msg.textContent = '';
+          input.value = '';
+          input.type = 'password';
+          eye.textContent = 'Show';
+          stage.classList.add('is-dimmed');
+          dialog.showModal();
+          input.focus();
+        }
+      });
+
+      dialog.addEventListener('close', () => stage.classList.remove('is-dimmed'));
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let downOut = false;
+        dialog.addEventListener('pointerdown', (e) => { downOut = outside(e, dialog); });
+        dialog.addEventListener('pointerup', (e) => { if (downOut && outside(e, dialog)) dialog.close(); });
+      }
+
+      cancelBtn.addEventListener('click', () => dialog.close());
+      eye.addEventListener('click', () => {
+        const pw = input.type === 'password';
+        input.type = pw ? 'text' : 'password';
+        eye.textContent = pw ? 'Hide' : 'Show';
+        input.focus();
+      });
+
+      // Persistent device key across jonl.org (localStorage) — cleared by Lock button
+      const LK = 's_dk_v1';
+      let activeKey = null;
+      let indexData = null;
+      let currentRoute = null;
+      let blobUrls = [];
+
+      const toB64 = (u8) => {
+        let s = '';
+        for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+        return btoa(s);
+      };
+      const fromB64 = (s) => {
+        const raw = atob(s);
+        const u8 = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+        return u8;
+      };
+
+      function parseHashState() {
+        const raw = (location.hash || '').replace(/^#/, '');
+        let route = 'index';
+        let keyFromHash = null;
+        if (raw) {
+          const parts = raw.split('&');
+          for (const part of parts) {
+            if (part.startsWith('k=')) {
+              keyFromHash = decodeURIComponent(part.slice(2)).trim();
+            } else if (part && !part.includes('=')) {
+              route = part;
+            }
+          }
+        }
+        return { route, keyFromHash };
+      }
+
+      function setCleanHash(route) {
+        const nextHash = route && route !== 'index' ? '#' + route : '';
+        try {
+          history.replaceState(null, '', location.pathname + location.search + nextHash);
+        } catch (_) {}
+      }
+
+      async function deriveKey(pass, salt) {
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },
+          base,
+          { name: 'AES-GCM', length: 256 },
+          true,
+          ['decrypt']
+        );
+      }
+
+      async function decryptBlob(key, buf) {
+        const u8 = new Uint8Array(buf);
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.slice(0, 12) }, key, u8.slice(12));
+      }
+
+      function revokeAllBlobs() {
+        for (const u of blobUrls) URL.revokeObjectURL(u);
+        blobUrls = [];
+      }
+
+      function mountView(viewData, onMounted) {
+        const apply = () => {
+          if (dialog.open) dialog.close();
+          stage.hidden = true;
+          document.documentElement.lang = viewData.lang || 'en';
+          document.title = viewData.title || '';
+          document.body.classList.add('sanctuary-body');
+
+          if (viewData.fontsHref && !document.getElementById('dyn-fonts')) {
+            const link = document.createElement('link');
+            link.id = 'dyn-fonts';
+            link.rel = 'stylesheet';
+            link.href = viewData.fontsHref;
+            document.head.appendChild(link);
+          }
+
+          let st = document.getElementById('dyn-styles');
+          if (!st) {
+            st = document.createElement('style');
+            st.id = 'dyn-styles';
+            document.head.appendChild(st);
+          }
+          st.textContent = viewData.css;
+
+          mount.innerHTML = viewData.html;
+          mount.hidden = false;
+
+          const sc = document.createElement('script');
+          sc.textContent = viewData.js;
+          mount.appendChild(sc);
+
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          if (onMounted) onMounted();
+        };
+
+        const focusMain = () => document.getElementById('sanctuary-heading')?.focus({ preventScroll: true });
+        if (document.startViewTransition) {
+          const vt = document.startViewTransition(apply);
+          vt.finished.finally(focusMain);
+          return vt.updateCallbackDone;
+        }
+        apply();
+        focusMain();
+        return Promise.resolve();
+      }
+
+      async function renderRoute(routeSlug, pushHistory) {
+        if (!activeKey || !indexData) return;
+        const target = routeSlug && indexData.routes && indexData.routes[routeSlug] ? routeSlug : 'index';
+        if (pushHistory) {
+          const h = target === 'index' ? location.pathname + location.search : '#' + target;
+          try { history.pushState(null, '', h); } catch (_) {}
+        } else {
+          setCleanHash(target);
+        }
+
+        currentRoute = target;
+        revokeAllBlobs();
+
+        if (target === 'index') {
+          await mountView(indexData, () => {
+            if (indexData.thumbs) {
+              for (const [tid, b64] of Object.entries(indexData.thumbs)) {
+                const url = URL.createObjectURL(new Blob([fromB64(b64)], { type: 'image/webp' }));
+                blobUrls.push(url);
+                mount.querySelectorAll(`img[data-thumb="${tid}"]`).forEach((el) => { el.src = url; });
+              }
+            }
+          });
+          return;
+        }
+
+        const dir = indexData.routes[target];
+        const res = await fetch(`data/${dir}/s.bin`, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('archive fetch');
+        const plain = await decryptBlob(activeKey, await res.arrayBuffer());
+        const archiveData = JSON.parse(new TextDecoder().decode(plain));
+
+        await mountView(archiveData);
+
+        const ids = Array.from({ length: archiveData.assetCount || 0 }, (_, i) => String(i + 1).padStart(2, '0'));
+        const loadRoute = target;
+        await Promise.all(ids.map(async (id) => {
+          try {
+            const r = await fetch(`data/${dir}/${id}.bin`);
+            if (!r.ok || currentRoute !== loadRoute) return;
+            const imgBytes = await decryptBlob(activeKey, await r.arrayBuffer());
+            if (currentRoute !== loadRoute) return;
+            const url = URL.createObjectURL(new Blob([imgBytes], { type: 'image/webp' }));
+            blobUrls.push(url);
+            mount.querySelectorAll(`img[data-photo="${id}"]`).forEach((el) => { el.src = url; });
+          } catch (_) {}
+        }));
+      }
+
+      async function unlock({ pass, cachedB64, initialRoute }) {
+        const res = await fetch('data/index.bin', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('fetch');
+        const u8 = new Uint8Array(await res.arrayBuffer());
+        if (String.fromCharCode(u8[0], u8[1], u8[2], u8[3]) !== 'E002') throw new Error('fmt');
+        const salt = u8.slice(4, 20);
+        const iv = u8.slice(20, 32);
+        const ct = u8.slice(32);
+
+        const key = cachedB64
+          ? await crypto.subtle.importKey('raw', fromB64(cachedB64), { name: 'AES-GCM' }, false, ['decrypt'])
+          : await deriveKey(pass, salt);
+
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+        indexData = JSON.parse(new TextDecoder().decode(plain));
+        activeKey = key;
+
+        if (!cachedB64) {
+          try {
+            const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+            localStorage.setItem(LK, toB64(raw));
+          } catch (_) {}
+        }
+
+        await renderRoute(initialRoute || 'index', false);
+      }
+
+      window.__openArchive = function (slug) {
+        renderRoute(slug, true).catch(() => {});
+      };
+
+      window.__closeSheet = function () {
+        try { localStorage.removeItem(LK); } catch (_) {}
+        activeKey = null;
+        indexData = null;
+        currentRoute = null;
+        revokeAllBlobs();
+        setCleanHash('index');
+        const restore = () => {
+          mount.innerHTML = '';
+          mount.hidden = true;
+          document.getElementById('dyn-styles')?.remove();
+          document.getElementById('dyn-fonts')?.remove();
+          document.body.classList.remove('sanctuary-body');
+          document.documentElement.classList.remove('large-text');
+          document.documentElement.lang = 'en';
+          document.title = '404 — Page Not Found';
+          stage.hidden = false;
+          stage.classList.remove('is-dimmed');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        };
+        if (document.startViewTransition) {
+          document.startViewTransition(restore);
+        } else {
+          restore();
+        }
+      };
+
+      window.addEventListener('hashchange', () => {
+        if (!activeKey || !indexData) return;
+        const { route } = parseHashState();
+        // Only switch views for known routes; ignore in-page section anchors
+        if (route === 'index' || (indexData.routes && indexData.routes[route])) {
+          if (route !== currentRoute) renderRoute(route, false).catch(() => {});
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pass = input.value.trim();
+        if (!pass) return;
+        goBtn.disabled = true;
+        goBtn.textContent = 'Unlocking…';
+        msg.textContent = '';
+        try {
+          const { route } = parseHashState();
+          await unlock({ pass, initialRoute: route });
+        } catch (_) {
+          msg.textContent = 'Incorrect passphrase';
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          input.select();
+        } finally {
+          goBtn.disabled = false;
+          goBtn.textContent = 'Unlock';
+        }
+      });
+
+      // Auto-unlock via #k= magic link OR saved device key in localStorage
+      (async function autoInit() {
+        const { route, keyFromHash } = parseHashState();
+        if (keyFromHash) {
+          // Immediately scrub key from address bar before unlocking
+          setCleanHash(route);
+          try {
+            await unlock({ pass: keyFromHash, initialRoute: route });
+            return;
+          } catch (_) {}
+        }
+        try {
+          const cached = localStorage.getItem(LK);
+          if (cached) {
+            await unlock({ cachedB64: cached, initialRoute: route });
+          }
+        } catch (_) {
+          try { localStorage.removeItem(LK); } catch (__) {}
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
