@@ -282,7 +282,7 @@
 
       .gate-cancel:hover { color: #FFFFFF; }
 
-      /* Fullscreen Xuan-Paper Opening Sequence (populated ONLY from decrypted payload) */
+      /* Fullscreen Unsealing Ceremony Overlay (populated ONLY from decrypted payload) */
       #unseal-curtain {
         position: fixed;
         inset: 0;
@@ -290,7 +290,7 @@
         pointer-events: all;
         overflow: hidden;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.28s ease;
       }
 
       #unseal-curtain.is-visible {
@@ -303,20 +303,20 @@
         bottom: 0;
         width: 50.5%;
         background:
-          radial-gradient(ellipse at center, rgba(169, 56, 44, 0.03), transparent 62%),
-          #F4EFE5;
-        transition: transform 0.92s cubic-bezier(0.76, 0, 0.24, 1);
+          radial-gradient(ellipse at center, rgba(180, 139, 78, 0.10), transparent 65%),
+          #141816;
+        transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
         will-change: transform;
       }
 
       .curtain-panel--left {
         left: 0;
-        border-right: 1px solid #DFD7C8;
+        border-right: 1px solid rgba(180, 139, 78, 0.42);
       }
 
       .curtain-panel--right {
         right: 0;
-        border-left: 1px solid #DFD7C8;
+        border-left: 1px solid rgba(180, 139, 78, 0.42);
       }
 
       #unseal-curtain.is-parting .curtain-panel--left {
@@ -334,33 +334,33 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 20px;
-        padding: 28px;
+        gap: 18px;
+        padding: 24px;
         text-align: center;
-        transition: opacity 0.44s ease, transform 0.44s ease;
+        transition: opacity 0.42s ease, transform 0.42s ease;
         will-change: opacity, transform;
       }
 
       #unseal-curtain.is-parting .curtain-center {
         opacity: 0;
-        transform: scale(1.03);
+        transform: scale(1.04);
       }
 
       .ceremony-smoke {
-        width: 40px;
-        height: 52px;
+        width: 48px;
+        height: 58px;
         opacity: 0;
-        transition: opacity 0.55s ease;
+        transition: opacity 0.5s ease;
       }
 
       #unseal-curtain.is-stamped .ceremony-smoke {
-        opacity: 0.72;
+        opacity: 0.85;
       }
 
       .ceremony-smoke path {
         fill: none;
-        stroke: #9A8B74;
-        stroke-width: 1.25;
+        stroke: #D7B882;
+        stroke-width: 1.4;
         stroke-linecap: round;
         stroke-dasharray: 120;
         stroke-dashoffset: 120;
@@ -368,14 +368,14 @@
 
       @media (prefers-reduced-motion: no-preference) {
         #unseal-curtain.is-stamped .ceremony-smoke path {
-          animation: smoke-drift 1.7s ease-out forwards;
+          animation: smoke-drift 1.8s ease-out forwards;
         }
       }
 
       @keyframes smoke-drift {
-        0% { stroke-dashoffset: 120; opacity: 0.15; }
-        55% { opacity: 0.85; }
-        100% { stroke-dashoffset: 0; opacity: 0.65; }
+        0% { stroke-dashoffset: 120; opacity: 0.2; }
+        55% { opacity: 0.95; }
+        100% { stroke-dashoffset: 0; opacity: 0.7; }
       }
 
       .ceremony-seal-wrap {
@@ -386,10 +386,10 @@
 
       .ceremony-ring {
         position: absolute;
-        width: 72px;
-        height: 72px;
-        border-radius: 6px;
-        border: 1.25px solid rgba(169, 56, 44, 0.55);
+        width: 82px;
+        height: 82px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(181, 58, 46, 0.75);
         opacity: 0;
         transform: scale(0.92);
       }
@@ -401,55 +401,56 @@
       }
 
       @keyframes seal-ripple {
-        0% { opacity: 0.7; transform: scale(0.96); }
-        100% { opacity: 0; transform: scale(1.68); }
+        0% { opacity: 0.85; transform: scale(0.95); }
+        100% { opacity: 0; transform: scale(1.75); }
       }
 
       .ceremony-chop {
-        width: 68px;
-        height: 68px;
-        border: 2px solid #A9382C;
-        outline: 1px solid rgba(169, 56, 44, 0.32);
+        width: 78px;
+        height: 78px;
+        border: 2.5px solid #C64234;
+        outline: 1px solid rgba(198, 66, 52, 0.42);
         outline-offset: 4px;
-        border-radius: 4px;
-        background: rgba(169, 56, 44, 0.04);
-        color: #A9382C;
+        border-radius: 6px;
+        background: rgba(181, 58, 46, 0.14);
+        color: #E35D4F;
         font-family: "Songti TC", "STSong", "PMingLiU", Georgia, serif;
-        font-size: 22px;
+        font-size: 26px;
         font-weight: 700;
-        letter-spacing: 0.14em;
-        padding-left: 0.14em;
+        letter-spacing: 0.12em;
+        padding-left: 0.12em;
         display: grid;
         place-items: center;
         opacity: 0;
-        transform: scale(1.24);
-        transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: scale(1.38);
+        transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
       }
 
       #unseal-curtain.is-stamped .ceremony-chop {
         opacity: 1;
         transform: scale(1);
+        box-shadow: 0 0 36px rgba(181, 58, 46, 0.35);
       }
 
       .ceremony-motto {
         font-family: "Songti TC", "STSong", "PMingLiU", serif;
-        font-size: 26px;
+        font-size: 24px;
         font-weight: 600;
-        letter-spacing: 0.38em;
-        padding-left: 0.38em;
-        color: #1E211F;
+        letter-spacing: 0.34em;
+        padding-left: 0.34em;
+        color: #F7F3EC;
         opacity: 0;
         transform: translateY(8px);
-        transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+        transition: opacity 0.45s ease 0.18s, transform 0.45s ease 0.18s;
       }
 
       .ceremony-rule {
-        width: 44px;
+        width: 48px;
         height: 1px;
-        background: #CEC4B2;
+        background: rgba(215, 184, 130, 0.4);
         opacity: 0;
         transform: scaleX(0.3);
-        transition: opacity 0.45s ease 0.28s, transform 0.55s ease 0.28s;
+        transition: opacity 0.45s ease 0.24s, transform 0.55s ease 0.24s;
       }
 
       #unseal-curtain.is-stamped .ceremony-rule {
@@ -459,23 +460,23 @@
 
       .ceremony-sub {
         font-family: Georgia, "Songti TC", serif;
-        font-size: 14.5px;
-        letter-spacing: 0.12em;
-        color: #646763;
+        font-size: 15px;
+        letter-spacing: 0.14em;
+        color: #C7AD82;
         opacity: 0;
         transform: translateY(6px);
-        transition: opacity 0.5s ease 0.34s, transform 0.5s ease 0.34s;
+        transition: opacity 0.45s ease 0.28s, transform 0.45s ease 0.28s;
       }
 
       .ceremony-progress {
-        width: 112px;
-        height: 1.5px;
+        width: 140px;
+        height: 2px;
         border-radius: 2px;
-        background: rgba(154, 139, 116, 0.2);
+        background: rgba(215, 184, 130, 0.2);
         overflow: hidden;
-        margin-top: 6px;
+        margin-top: 8px;
         opacity: 0;
-        transition: opacity 0.35s ease 0.4s;
+        transition: opacity 0.35s ease 0.35s;
       }
 
       #unseal-curtain.is-stamped .ceremony-progress {
@@ -484,14 +485,14 @@
 
       .ceremony-progress-fill {
         height: 100%;
-        width: 36%;
-        background: #A9382C;
+        width: 35%;
+        background: #D7B882;
         transform: translateX(-100%);
       }
 
       @media (prefers-reduced-motion: no-preference) {
         #unseal-curtain.is-stamped .ceremony-progress-fill {
-          animation: bar-sweep 1.25s ease-in-out infinite;
+          animation: bar-sweep 1.2s ease-in-out infinite;
         }
       }
 
