@@ -107,7 +107,7 @@
         color: #F4F1EA;
         border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 14px;
-        padding: 28px 24px 22px;
+        padding: 28px 24px 20px;
         text-align: center;
         box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
         box-sizing: border-box;
@@ -118,7 +118,7 @@
 
       .gate-card.is-checking {
         border-color: rgba(200, 162, 103, 0.72);
-        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), 0 0 28px rgba(200, 162, 103, 0.2);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), 0 0 28px rgba(200, 162, 103, 0.18);
       }
 
       .gate-card.shake {
@@ -138,7 +138,7 @@
         top: 0;
         left: 0;
         right: 0;
-        height: 3px;
+        height: 2.5px;
         background: rgba(200, 162, 103, 0.16);
         overflow: hidden;
         opacity: 0;
@@ -154,7 +154,7 @@
         top: 0;
         bottom: 0;
         width: 42%;
-        background: linear-gradient(90deg, transparent, #D7B882, #E35D4F, transparent);
+        background: linear-gradient(90deg, transparent, #D7B882, #C64234, transparent);
         transform: translateX(-100%);
       }
 
@@ -171,7 +171,7 @@
 
       .gate-heading {
         margin: 0 0 6px;
-        font-size: 17px;
+        font-size: 16.5px;
         font-weight: 500;
         letter-spacing: 0.03em;
         color: #F4F1EA;
@@ -185,7 +185,7 @@
 
       .field-wrap {
         position: relative;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
 
       /* IMPORTANT: 16px prevents iOS Safari from auto-zooming on input focus */
@@ -226,43 +226,31 @@
 
       .eye-btn:hover { color: #FFFFFF; }
 
-      .go-btn {
+      .gate-status-row {
+        min-height: 22px;
+        margin: 8px 0 4px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 9px;
-        width: 100%;
-        min-height: 48px;
-        border: none;
-        border-radius: 9px;
-        background: #B53A2E;
-        color: #FFFFFF;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        cursor: pointer;
-        transition: background-color 0.16s ease, opacity 0.16s ease;
+        gap: 8px;
       }
 
-      .go-btn:hover { background: #912B21; }
-      .go-btn:disabled { opacity: 0.85; cursor: wait; }
-
-      .btn-spinner {
-        width: 15px;
-        height: 15px;
+      .gate-spinner {
+        width: 13px;
+        height: 13px;
         border-radius: 50%;
-        border: 2px solid rgba(255, 255, 255, 0.32);
-        border-top-color: #FFFFFF;
+        border: 1.75px solid rgba(215, 184, 130, 0.28);
+        border-top-color: #D7B882;
         display: none;
         flex-shrink: 0;
       }
 
-      .gate-card.is-checking .btn-spinner {
+      .gate-card.is-checking .gate-spinner {
         display: inline-block;
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .gate-card.is-checking .btn-spinner {
+        .gate-card.is-checking .gate-spinner {
           animation: spin 0.75s linear infinite;
         }
       }
@@ -272,8 +260,7 @@
       }
 
       .gate-msg {
-        min-height: 20px;
-        margin: 12px 0 0;
+        margin: 0;
         font-size: 13px;
         color: #F2A89F;
       }
@@ -283,7 +270,7 @@
       }
 
       .gate-cancel {
-        margin-top: 4px;
+        margin-top: 2px;
         border: none;
         background: transparent;
         color: #9A988F;
@@ -295,13 +282,19 @@
 
       .gate-cancel:hover { color: #FFFFFF; }
 
-      /* Fullscreen Unsealing Ceremony Overlay (populated ONLY from decrypted payload) */
+      /* Fullscreen Xuan-Paper Opening Sequence (populated ONLY from decrypted payload) */
       #unseal-curtain {
         position: fixed;
         inset: 0;
         z-index: 9999;
         pointer-events: all;
         overflow: hidden;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      #unseal-curtain.is-visible {
+        opacity: 1;
       }
 
       .curtain-panel {
@@ -310,20 +303,20 @@
         bottom: 0;
         width: 50.5%;
         background:
-          radial-gradient(ellipse at center, rgba(180, 139, 78, 0.10), transparent 65%),
-          #141816;
-        transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+          radial-gradient(ellipse at center, rgba(169, 56, 44, 0.03), transparent 62%),
+          #F4EFE5;
+        transition: transform 0.92s cubic-bezier(0.76, 0, 0.24, 1);
         will-change: transform;
       }
 
       .curtain-panel--left {
         left: 0;
-        border-right: 1px solid rgba(180, 139, 78, 0.42);
+        border-right: 1px solid #DFD7C8;
       }
 
       .curtain-panel--right {
         right: 0;
-        border-left: 1px solid rgba(180, 139, 78, 0.42);
+        border-left: 1px solid #DFD7C8;
       }
 
       #unseal-curtain.is-parting .curtain-panel--left {
@@ -341,33 +334,33 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 18px;
-        padding: 24px;
+        gap: 20px;
+        padding: 28px;
         text-align: center;
-        transition: opacity 0.42s ease, transform 0.42s ease;
+        transition: opacity 0.44s ease, transform 0.44s ease;
         will-change: opacity, transform;
       }
 
       #unseal-curtain.is-parting .curtain-center {
         opacity: 0;
-        transform: scale(1.04);
+        transform: scale(1.03);
       }
 
       .ceremony-smoke {
-        width: 48px;
-        height: 58px;
+        width: 40px;
+        height: 52px;
         opacity: 0;
-        transition: opacity 0.5s ease;
+        transition: opacity 0.55s ease;
       }
 
       #unseal-curtain.is-stamped .ceremony-smoke {
-        opacity: 0.85;
+        opacity: 0.72;
       }
 
       .ceremony-smoke path {
         fill: none;
-        stroke: #D7B882;
-        stroke-width: 1.4;
+        stroke: #9A8B74;
+        stroke-width: 1.25;
         stroke-linecap: round;
         stroke-dasharray: 120;
         stroke-dashoffset: 120;
@@ -375,14 +368,14 @@
 
       @media (prefers-reduced-motion: no-preference) {
         #unseal-curtain.is-stamped .ceremony-smoke path {
-          animation: smoke-drift 1.8s ease-out forwards;
+          animation: smoke-drift 1.7s ease-out forwards;
         }
       }
 
       @keyframes smoke-drift {
-        0% { stroke-dashoffset: 120; opacity: 0.2; }
-        55% { opacity: 0.95; }
-        100% { stroke-dashoffset: 0; opacity: 0.7; }
+        0% { stroke-dashoffset: 120; opacity: 0.15; }
+        55% { opacity: 0.85; }
+        100% { stroke-dashoffset: 0; opacity: 0.65; }
       }
 
       .ceremony-seal-wrap {
@@ -393,10 +386,10 @@
 
       .ceremony-ring {
         position: absolute;
-        width: 82px;
-        height: 82px;
-        border-radius: 10px;
-        border: 1.5px solid rgba(181, 58, 46, 0.75);
+        width: 72px;
+        height: 72px;
+        border-radius: 6px;
+        border: 1.25px solid rgba(169, 56, 44, 0.55);
         opacity: 0;
         transform: scale(0.92);
       }
@@ -408,68 +401,81 @@
       }
 
       @keyframes seal-ripple {
-        0% { opacity: 0.85; transform: scale(0.95); }
-        100% { opacity: 0; transform: scale(1.75); }
+        0% { opacity: 0.7; transform: scale(0.96); }
+        100% { opacity: 0; transform: scale(1.68); }
       }
 
       .ceremony-chop {
-        width: 78px;
-        height: 78px;
-        border: 2.5px solid #C64234;
-        outline: 1px solid rgba(198, 66, 52, 0.42);
+        width: 68px;
+        height: 68px;
+        border: 2px solid #A9382C;
+        outline: 1px solid rgba(169, 56, 44, 0.32);
         outline-offset: 4px;
-        border-radius: 6px;
-        background: rgba(181, 58, 46, 0.14);
-        color: #E35D4F;
+        border-radius: 4px;
+        background: rgba(169, 56, 44, 0.04);
+        color: #A9382C;
         font-family: "Songti TC", "STSong", "PMingLiU", Georgia, serif;
-        font-size: 26px;
+        font-size: 22px;
         font-weight: 700;
-        letter-spacing: 0.12em;
-        padding-left: 0.12em;
+        letter-spacing: 0.14em;
+        padding-left: 0.14em;
         display: grid;
         place-items: center;
         opacity: 0;
-        transform: scale(1.38);
-        transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        transform: scale(1.24);
+        transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       #unseal-curtain.is-stamped .ceremony-chop {
         opacity: 1;
         transform: scale(1);
-        box-shadow: 0 0 36px rgba(181, 58, 46, 0.35);
       }
 
       .ceremony-motto {
         font-family: "Songti TC", "STSong", "PMingLiU", serif;
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 600;
-        letter-spacing: 0.34em;
-        padding-left: 0.34em;
-        color: #F7F3EC;
+        letter-spacing: 0.38em;
+        padding-left: 0.38em;
+        color: #1E211F;
         opacity: 0;
         transform: translateY(8px);
-        transition: opacity 0.45s ease 0.18s, transform 0.45s ease 0.18s;
+        transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+      }
+
+      .ceremony-rule {
+        width: 44px;
+        height: 1px;
+        background: #CEC4B2;
+        opacity: 0;
+        transform: scaleX(0.3);
+        transition: opacity 0.45s ease 0.28s, transform 0.55s ease 0.28s;
+      }
+
+      #unseal-curtain.is-stamped .ceremony-rule {
+        opacity: 1;
+        transform: scaleX(1);
       }
 
       .ceremony-sub {
         font-family: Georgia, "Songti TC", serif;
-        font-size: 15px;
-        letter-spacing: 0.14em;
-        color: #C7AD82;
+        font-size: 14.5px;
+        letter-spacing: 0.12em;
+        color: #646763;
         opacity: 0;
         transform: translateY(6px);
-        transition: opacity 0.45s ease 0.28s, transform 0.45s ease 0.28s;
+        transition: opacity 0.5s ease 0.34s, transform 0.5s ease 0.34s;
       }
 
       .ceremony-progress {
-        width: 140px;
-        height: 2px;
+        width: 112px;
+        height: 1.5px;
         border-radius: 2px;
-        background: rgba(215, 184, 130, 0.2);
+        background: rgba(154, 139, 116, 0.2);
         overflow: hidden;
-        margin-top: 8px;
+        margin-top: 6px;
         opacity: 0;
-        transition: opacity 0.35s ease 0.35s;
+        transition: opacity 0.35s ease 0.4s;
       }
 
       #unseal-curtain.is-stamped .ceremony-progress {
@@ -478,14 +484,14 @@
 
       .ceremony-progress-fill {
         height: 100%;
-        width: 35%;
-        background: #D7B882;
+        width: 36%;
+        background: #A9382C;
         transform: translateX(-100%);
       }
 
       @media (prefers-reduced-motion: no-preference) {
         #unseal-curtain.is-stamped .ceremony-progress-fill {
-          animation: bar-sweep 1.2s ease-in-out infinite;
+          animation: bar-sweep 1.25s ease-in-out infinite;
         }
       }
 
@@ -539,14 +545,15 @@
       <div class="gate-card" id="gate-card">
         <div class="gate-progress" aria-hidden="true"><div class="gate-progress-bar"></div></div>
         <h1 class="gate-heading" id="gate-title">Enter Passphrase</h1>
-        <p class="gate-hint">Paste passphrase to unlock automatically</p>
+        <p class="gate-hint">Type or paste passphrase to enter</p>
         <form id="gate-form" autocomplete="off">
           <div class="field-wrap">
             <input
               type="password"
               id="gate-input"
               class="key-input"
-              placeholder="Paste passphrase…"
+              placeholder="Passphrase…"
+              enterkeyhint="go"
               autocapitalize="off"
               autocorrect="off"
               spellcheck="false"
@@ -556,13 +563,12 @@
             >
             <button type="button" class="eye-btn" id="eye-btn" aria-label="Show passphrase">Show</button>
           </div>
-          <button type="submit" class="go-btn" id="go-btn">
-            <span class="btn-spinner" aria-hidden="true"></span>
-            <span id="go-label">Unlock</span>
-          </button>
         </form>
-        <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
-        <button type="button" class="gate-cancel" id="gate-cancel">Cancel</button>
+        <div class="gate-status-row">
+          <span class="gate-spinner" aria-hidden="true"></span>
+          <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div><button type="button" class="gate-cancel" id="gate-cancel">Cancel</button></div>
       </div>
     </dialog>
 
@@ -578,6 +584,7 @@
           <div class="ceremony-chop" id="ceremony-chop"></div>
         </div>
         <div class="ceremony-motto" id="ceremony-motto"></div>
+        <div class="ceremony-rule" aria-hidden="true"></div>
         <div class="ceremony-sub" id="ceremony-sub"></div>
         <div class="ceremony-progress" aria-hidden="true"><div class="ceremony-progress-fill"></div></div>
       </div>
@@ -595,8 +602,6 @@
         const form = document.getElementById('gate-form');
         const input = document.getElementById('gate-input');
         const eye = document.getElementById('eye-btn');
-        const goBtn = document.getElementById('go-btn');
-        const goLabel = document.getElementById('go-label');
         const msg = document.getElementById('gate-msg');
         const cancelBtn = document.getElementById('gate-cancel');
         const curtain = document.getElementById('unseal-curtain');
@@ -614,6 +619,7 @@
         let isUnlocking = false;
         let lastFailedAttempt = '';
         let prevInputLen = 0;
+        let pendingSilentPass = null;
 
         let activeKey = null;
         let indexData = null;
@@ -902,9 +908,11 @@
             chopEl.textContent = indexData.sealChop || '';
             mottoEl.textContent = indexData.sealMotto || '';
             subEl.textContent = indexData.sealSub || '';
-            curtain.classList.remove('is-stamped', 'is-parting');
+            curtain.classList.remove('is-visible', 'is-stamped', 'is-parting');
             curtain.hidden = false;
             void curtain.offsetWidth;
+            curtain.classList.add('is-visible');
+            await wait(300);
             if (dialog.open) dialog.close();
             requestAnimationFrame(() => curtain.classList.add('is-stamped'));
           }
@@ -912,11 +920,11 @@
           const routePromise = renderRoute(initialRoute || 'index', { pushHistory: false, useTransition: !runCeremony });
 
           if (runCeremony) {
-            await Promise.all([wait(1100), Promise.race([routePromise, wait(3200)])]);
+            await Promise.all([wait(1500), Promise.race([routePromise, wait(3400)])]);
             curtain.classList.add('is-parting');
-            await wait(820);
+            await wait(940);
             curtain.hidden = true;
-            curtain.classList.remove('is-stamped', 'is-parting');
+            curtain.classList.remove('is-visible', 'is-stamped', 'is-parting');
             chopEl.textContent = '';
             mottoEl.textContent = '';
             subEl.textContent = '';
@@ -930,15 +938,21 @@
 
         async function attemptUnlock(rawPass, { silentOnFail = false } = {}) {
           const pass = (rawPass || '').trim();
-          if (!pass || isUnlocking) return;
+          if (!pass) return;
+          if (isUnlocking) {
+            if (silentOnFail) pendingSilentPass = pass;
+            return;
+          }
           if (silentOnFail && pass === lastFailedAttempt) return;
 
           isUnlocking = true;
-          card.classList.add('is-checking');
-          goBtn.disabled = true;
-          goLabel.textContent = 'Unsealing\u2026';
-          setStatus('Checking passphrase\u2026', true);
+          pendingSilentPass = null;
+          if (!silentOnFail) {
+            card.classList.add('is-checking');
+            setStatus('Verifying\u2026', true);
+          }
 
+          let succeeded = false;
           try {
             const { route } = parseHashState();
             await openWith({
@@ -946,13 +960,13 @@
               initialRoute: route,
               playCeremony: true,
               onStage: (label) => {
-                goLabel.textContent = label;
-                setStatus(label, true);
+                if (!silentOnFail) setStatus(label, true);
               }
             });
+            succeeded = true;
           } catch (err) {
             if (err && err.isNetwork) {
-              setStatus('Slow or offline connection \u2014 tap Unlock to retry', false);
+              setStatus('Slow or offline connection \u2014 try again', false);
             } else {
               lastFailedAttempt = pass;
               if (!silentOnFail) {
@@ -968,8 +982,11 @@
           } finally {
             isUnlocking = false;
             card.classList.remove('is-checking');
-            goBtn.disabled = false;
-            goLabel.textContent = 'Unlock';
+            if (!succeeded && pendingSilentPass && pendingSilentPass !== pass) {
+              const nextPass = pendingSilentPass;
+              pendingSilentPass = null;
+              attemptUnlock(nextPass, { silentOnFail: true });
+            }
           }
         }
 
@@ -988,8 +1005,12 @@
         input.addEventListener('input', (e) => {
           clearTimeout(inputDebounce);
           const val = input.value.trim();
-          const jumped = val.length - prevInputLen >= 10;
+          const jumped = val.length - prevInputLen >= 8;
           prevInputLen = val.length;
+          if (!val) {
+            setStatus('', false);
+            return;
+          }
 
           if (e.inputType === 'insertFromPaste' || jumped) {
             if (val.length >= 6) {
@@ -997,13 +1018,14 @@
               return;
             }
           }
-          if (val.length >= 24) {
-            inputDebounce = setTimeout(() => attemptUnlock(val, { silentOnFail: true }), 260);
+          if (val.length >= 6) {
+            inputDebounce = setTimeout(() => attemptUnlock(val, { silentOnFail: true }), 420);
           }
         });
 
         form.addEventListener('submit', (e) => {
           e.preventDefault();
+          clearTimeout(inputDebounce);
           attemptUnlock(input.value, { silentOnFail: false });
         });
 
