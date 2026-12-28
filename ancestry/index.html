@@ -251,6 +251,7 @@
 
       // Persistent device key across jonl.org (localStorage) — cleared by Lock button
       const LK = 's_dk_v1';
+      const LEGACY_SK = 's_k_v1';
       let activeKey = null;
       let indexData = null;
       let currentRoute = null;
@@ -428,7 +429,9 @@
         if (!cachedB64) {
           try {
             const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
-            localStorage.setItem(LK, toB64(raw));
+            const b64 = toB64(raw);
+            localStorage.setItem(LK, b64);
+            sessionStorage.setItem(LEGACY_SK, b64);
           } catch (_) {}
         }
 
@@ -441,6 +444,7 @@
 
       window.__closeSheet = function () {
         try { localStorage.removeItem(LK); } catch (_) {}
+        try { sessionStorage.removeItem(LEGACY_SK); } catch (_) {}
         activeKey = null;
         indexData = null;
         currentRoute = null;
@@ -466,9 +470,16 @@
         }
       };
 
-      window.addEventListener('hashchange', () => {
+      window.addEventListener('hashchange', async () => {
+        const { route, keyFromHash } = parseHashState();
+        if (keyFromHash && !activeKey) {
+          setCleanHash(route);
+          try {
+            await unlock({ pass: keyFromHash, initialRoute: route });
+          } catch (_) {}
+          return;
+        }
         if (!activeKey || !indexData) return;
-        const { route } = parseHashState();
         // Only switch views for known routes; ignore in-page section anchors
         if (route === 'index' || (indexData.routes && indexData.routes[route])) {
           if (route !== currentRoute) renderRoute(route, false).catch(() => {});
@@ -497,11 +508,10 @@
         }
       });
 
-      // Auto-unlock via #k= magic link OR saved device key in localStorage
+      // Auto-unlock via #k= magic link, saved device key (localStorage), or legacy /great-grandfather session key (sessionStorage)
       (async function autoInit() {
         const { route, keyFromHash } = parseHashState();
         if (keyFromHash) {
-          // Immediately scrub key from address bar before unlocking
           setCleanHash(route);
           try {
             await unlock({ pass: keyFromHash, initialRoute: route });
@@ -509,12 +519,15 @@
           } catch (_) {}
         }
         try {
-          const cached = localStorage.getItem(LK);
+          const cached = localStorage.getItem(LK) || sessionStorage.getItem(LEGACY_SK);
           if (cached) {
             await unlock({ cachedB64: cached, initialRoute: route });
+            // Promote legacy sessionStorage key into permanent localStorage
+            try { localStorage.setItem(LK, cached); } catch (__) {}
           }
         } catch (_) {
           try { localStorage.removeItem(LK); } catch (__) {}
+          try { sessionStorage.removeItem(LEGACY_SK); } catch (__) {}
         }
       })();
     })();
