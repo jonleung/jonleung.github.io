@@ -541,7 +541,7 @@
       </div>
     </div>
 
-    <dialog id="gate-dialog" closedby="any" aria-labelledby="gate-title">
+    <dialog id="gate-dialog" closedby="closerequest" aria-labelledby="gate-title">
       <div class="gate-card" id="gate-card">
         <div class="gate-progress" aria-hidden="true"><div class="gate-progress-bar"></div></div>
         <h1 class="gate-heading" id="gate-title">Enter Passphrase</h1>
@@ -679,16 +679,6 @@
             timer = setTimeout(() => { taps = 0; }, 2200);
           }
         });
-
-        if (!('closedBy' in HTMLDialogElement.prototype)) {
-          const outside = (e, dlg) => {
-            const r = dlg.getBoundingClientRect();
-            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-          };
-          let downOut = false;
-          dialog.addEventListener('pointerdown', (e) => { downOut = outside(e, dialog); });
-          dialog.addEventListener('pointerup', (e) => { if (downOut && outside(e, dialog)) dialog.close(); });
-        }
 
         cancelBtn.addEventListener('click', () => dialog.close());
         eye.addEventListener('click', () => {
