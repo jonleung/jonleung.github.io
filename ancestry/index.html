@@ -613,6 +613,15 @@
 
         const LK = 's_dk_v1';
         const LEGACY_SK = 's_k_v1';
+        const LANG_K = 's_lang_v1';
+
+        function getSavedLang() {
+          try {
+            return localStorage.getItem(LANG_K) === 'yue' ? 'yue' : 'en';
+          } catch (_) {
+            return 'en';
+          }
+        }
 
         let taps = 0;
         let timer = null;
@@ -780,8 +789,10 @@
           const apply = () => {
             if (dialog.open) dialog.close();
             stage.hidden = true;
-            document.documentElement.lang = viewData.lang || 'en';
-            document.title = viewData.title || '';
+            const activeLang = getSavedLang();
+            document.documentElement.dataset.lang = activeLang;
+            document.documentElement.lang = activeLang === 'yue' ? 'yue-Hant-HK' : 'en';
+            document.title = (activeLang === 'yue' && viewData.titleYue) ? viewData.titleYue : (viewData.title || '');
             document.body.classList.add('sanctuary-body');
 
             if (viewData.fontsHref && !document.getElementById('dyn-fonts')) {
@@ -922,9 +933,12 @@
 
           if (runCeremony) {
             if (cachedB64) await wait(120);
+            const activeLang = getSavedLang();
             chopEl.textContent = indexData.sealChop || '';
             mottoEl.textContent = indexData.sealMotto || '';
-            subEl.textContent = indexData.sealSub || '';
+            subEl.textContent = (activeLang === 'yue' && indexData.sealSubYue)
+              ? indexData.sealSubYue
+              : (indexData.sealSub || '');
             curtain.classList.remove('is-visible', 'is-stamped', 'is-parting');
             curtain.hidden = false;
             void curtain.offsetWidth;
@@ -1066,6 +1080,7 @@
             document.body.classList.remove('sanctuary-body');
             document.documentElement.classList.remove('large-text');
             document.documentElement.removeAttribute('lang');
+            document.documentElement.removeAttribute('data-lang');
             document.title = 'Page not found \u00b7 GitHub Pages';
             stage.hidden = false;
             window.scrollTo({ top: 0, behavior: 'instant' });
