@@ -880,17 +880,46 @@
             }
           }
           const loadRoute = target;
-          await runQueued(ids, 4, async (id) => {
-            try {
-              const r = await fetch(`data/${dir}/${id}.bin`);
-              if (!r.ok || currentRoute !== loadRoute) return;
-              const imgBytes = await decryptBlob(activeKey, await r.arrayBuffer());
-              if (currentRoute !== loadRoute) return;
-              const url = URL.createObjectURL(new Blob([imgBytes], { type: 'image/webp' }));
-              blobUrls.push(url);
-              mount.querySelectorAll(`img[data-photo="${id}"]`).forEach((el) => { el.src = url; });
-            } catch (_) {}
-          });
+          const verQ = archiveData.v ? '?v=' + encodeURIComponent(archiveData.v) : '';
+          const loadPhoto = async (id, forceReload = false) => {
+            const els = Array.from(mount.querySelectorAll(`img[data-photo="${id}"]`));
+            els.forEach((el) => {
+              el.classList.add('is-loading');
+              el.classList.remove('is-load-error');
+            });
+            for (let attempt = 0; attempt < 3; attempt++) {
+              if (currentRoute !== loadRoute) return false;
+              try {
+                const useReload = forceReload || attempt > 0;
+                const urlPath = `data/${dir}/${id}.bin${verQ}${useReload ? (verQ ? '&' : '?') + 'r=' + Date.now() : ''}`;
+                const r = await fetch(urlPath, { cache: useReload ? 'reload' : 'no-cache' });
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                if (currentRoute !== loadRoute) return false;
+                const imgBytes = await decryptBlob(activeKey, await r.arrayBuffer());
+                if (currentRoute !== loadRoute) return false;
+                const url = URL.createObjectURL(new Blob([imgBytes], { type: 'image/webp' }));
+                blobUrls.push(url);
+                mount.querySelectorAll(`img[data-photo="${id}"]`).forEach((el) => {
+                  el.src = url;
+                  el.classList.remove('is-loading', 'is-load-error');
+                  el.classList.add('is-loaded');
+                });
+                return true;
+              } catch (_) {
+                if (attempt < 2) await wait(350 * Math.pow(2, attempt));
+              }
+            }
+            if (currentRoute === loadRoute) {
+              mount.querySelectorAll(`img[data-photo="${id}"]`).forEach((el) => {
+                el.classList.remove('is-loading');
+                el.classList.add('is-load-error');
+              });
+            }
+            return false;
+          };
+
+          window.__retryPhoto = (id) => loadPhoto(id, true);
+          await runQueued(ids, 4, (id) => loadPhoto(id, false));
         }
 
         async function openWith({ pass, cachedB64, initialRoute, playCeremony = true, onStage }) {
